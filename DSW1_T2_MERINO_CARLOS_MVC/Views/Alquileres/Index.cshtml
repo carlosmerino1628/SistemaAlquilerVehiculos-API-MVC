@@ -1,0 +1,77 @@
+﻿@model List<DSW1_T2_MERINO_CARLOS_MVC.Models.Alquiler>
+
+@{
+    ViewData["Title"] = "Lista de Alquileres";
+}
+
+<h2>Lista de Alquileres</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mensaje"]
+    </div>
+}
+
+<p>Total de alquileres: @ViewBag.TotalRegistros</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Vehículo</th>
+            <th>Fecha de alquiler</th>
+            <th>Fecha de devolución</th>
+            <th>Precio total</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.IdAlquiler</td>
+                <td>@item.NomCliente</td>
+                <td>@item.Marca @item.Modelo</td>
+                <td>@item.FechaAlquiler.ToShortDateString()</td>
+                <td>@item.FechaDevolucion.ToShortDateString()</td>
+                <td>@item.PrecioTotal</td>
+                <td>@item.Estado</td>
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@item.IdAlquiler"
+                       class="btn btn-primary btn-sm">
+                        Editar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    @if (ViewBag.Pagina > 1)
+    {
+        <a asp-action="Index"
+           asp-route-pagina="@(ViewBag.Pagina - 1)"
+           class="btn btn-secondary">
+            Anterior
+        </a>
+    }
+
+    <span>
+        Página @ViewBag.Pagina de @ViewBag.TotalPaginas
+    </span>
+
+    @if (ViewBag.Pagina < ViewBag.TotalPaginas)
+    {
+        <a asp-action="Index"
+           asp-route-pagina="@(ViewBag.Pagina + 1)"
+           class="btn btn-secondary">
+            Siguiente
+        </a>
+    }
+</div>

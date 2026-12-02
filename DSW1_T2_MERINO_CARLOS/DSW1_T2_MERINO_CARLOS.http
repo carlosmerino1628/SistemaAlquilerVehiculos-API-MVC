@@ -1,0 +1,6 @@
+@DSW1_T2_MERINO_CARLOS_HostAddress = http://localhost:5094
+
+GET {{DSW1_T2_MERINO_CARLOS_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

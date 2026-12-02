@@ -1,0 +1,13 @@
+﻿
+PUT https://localhost:7168/api/Alquileres/Actualizar
+Content-Type: application/json
+
+{
+  "idAlquiler": 1,
+  "idCliente": 3,
+  "idVehiculo": 4,
+  "fechaAlquiler": "2026-06-01",
+  "fechaDevolucion": "2026-06-05",
+  "precioTotal": 520.00,
+  "estado": "Activo"
+}

@@ -1,0 +1,27 @@
+
+using DSW1_T2_MERINO_CARLOS.Data;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddControllers();
+
+builder.Services.AddScoped<Conexion>();
+builder.Services.AddScoped<AlquilerDAO>();
+
+// Configuración OpenAPI de .NET 10
+builder.Services.AddOpenApi();
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+app.UseHttpsRedirection();
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
